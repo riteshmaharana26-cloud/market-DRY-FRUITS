@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Shree Shyam BaBa | Account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+            emailjs.init("YOUR_PUBLIC_KEY");
+        })();
+    </script>
+
+    <style>
+        :root {
+            --primary: #064E3B;
+            /* Deep Emerald */
+            --primary-light: #065F46;
+            --secondary: #D97706;
+            /* Golden Amber */
+            --accent: #B45309;
+            --bg-soft: #FFFBEB;
+            /* Soft Cream */
+            --bg-white: #FFFFFF;
+            --text-main: #111827;
+            --text-muted: #4B5563;
+
+            /* 3D Glassy Variables */
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --glass-refraction: rgba(255, 255, 255, 0.7);
+            --glass-shadow:
+                0 8px 32px 0 rgba(31, 38, 135, 0.15),
+                inset 0 0 0 1px var(--glass-border),
+                inset 0 1px 1px 0 var(--glass-refraction);
+
+            --transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --font-outfit: 'Outfit', sans-serif;
+            --font-inter: 'Inter', sans-serif;
+
+            --strength-weak: #ef4444;
+            --strength-medium: #f59e0b;
+            --strength-strong: #10b981;
+        }
+
+        [data-theme='dark'] {
+            --primary: #D97706;
+            --primary-light: #B45309;
+            --bg-soft: #0F172A;
+            --bg-white: #1E293B;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --glass-bg: rgba(30, 41, 59, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --glass-refraction: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-inter);
+            background-color: var(--bg-soft);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 6rem 1rem 2rem;
+            transition: var(--transition);
+        }
+
+        /* Background Animated Mesh Blobs */
+        .bg-blobs {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(60px);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: move 25s infinite alternate;
+        }
+
+        .blob-1 {
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(circle, rgba(6, 78, 59, 0.6) 0%, transparent 70%);
+            top: -10vh;
+            left: -10vw;
+        }
+
+        .blob-2 {
+            width: 35vw;
+            height: 35vw;
+            background: radial-gradient(circle, rgba(217, 119, 6, 0.5) 0%, transparent 70%);
+            bottom: -5vh;
+            right: -5vw;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 30vw;
+            height: 30vw;
+            background: radial-gradient(circle, rgba(180, 83, 9, 0.4) 0%, transparent 70%);
+            top: 30vh;
+            left: 30vw;
+            animation-direction: alternate-reverse;
+        }
+
+        @keyframes move {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(50px, 80px) scale(1.1);
+            }
+        }
+
+        /* Responsive Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-outfit);
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .theme-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem;
+            border-radius: 12px;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+        }
+
+        .theme-btn:active {
+            transform: scale(0.9);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Login Card */
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            z-index: 10;
+            perspective: 1000px;
+            margin: auto 0;
+        }
+
+        .login-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 2px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 3rem;
+            box-shadow: var(--glass-shadow);
+            transform-style: preserve-3d;
+            transition: var(--transition);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .login-card:hover {
+            transform: translateY(-8px) rotateX(2deg) rotateY(1deg);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+            border-color: var(--glass-refraction);
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(135deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.1),
+                    transparent);
+            transform: rotate(45deg);
+            transition: 0.8s;
+            pointer-events: none;
+        }
+
+        .login-card:hover::before {
+            top: 100%;
+            left: 100%;
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .card-header h1 {
+            font-family: var(--font-outfit);
+            font-size: 1.8rem;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.5px;
+            transition: var(--transition);
+        }
+
+        .card-header p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Mobile Optimized Form */
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            max-height: 200px;
+            opacity: 1;
+            transition: all 0.4s ease-in-out;
+            overflow: hidden;
+        }
+
+        .input-group.collapsed {
+            max-height: 0;
+            opacity: 0;
+            margin-bottom: -1rem;
+            pointer-events: none;
+        }
+
+        .input-group label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding-left: 0.25rem;
+        }
+
+        .input-group input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 0.9rem 1.1rem;
+            border-radius: 14px;
+            color: var(--text-main);
+            font-family: var(--font-inter);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .input-group input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(6, 78, 59, 0.1);
+        }
+
+        /* Password Strength Meter */
+        .strength-meter-container {
+            height: 4px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.05);
+            margin-top: 0.5rem;
+            border-radius: 2px;
+            overflow: hidden;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .strength-meter-container.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .strength-meter-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 2px;
+            transition: width 0.4s, background-color 0.4s;
+        }
+
+        .strength-text {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+            font-weight: 500;
+            display: none;
+        }
+
+        .strength-text.active {
+            display: block;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            padding: 0 0.25rem;
+            transition: var(--transition);
+        }
+
+        .form-actions.collapsed {
+            opacity: 0;
+            pointer-events: none;
+            height: 0;
+            margin-top: -1rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .remember-me input {
+            width: 14px;
+            height: 14px;
+            accent-color: var(--primary);
+        }
+
+        .forgot-link {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            width: 100%;
+            border-radius: 16px;
+            font-family: var(--font-outfit);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+            box-shadow: 0 8px 20px -6px rgba(6, 78, 59, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 25px -8px rgba(6, 78, 59, 0.7);
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.3),
+                    transparent);
+            transition: 0.5s;
+        }
+
+        .btn-login:hover::before {
+            left: 100%;
+        }
+
+        .btn-login:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .card-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .card-footer a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Custom Notification Overlay */
+        .notification-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(6, 78, 59, 0.3);
+            /* Transparent emerald */
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .notification-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .notification-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 3rem 4rem;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: var(--shadow-glass);
+            transform: scale(0.9);
+            transition: var(--transition);
+        }
+
+        .notification-overlay.active .notification-card {
+            transform: scale(1);
+        }
+
+        .notification-card h2 {
+            font-family: var(--font-outfit);
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .notification-card p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .notification-icon {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-20px);
+            }
+
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Error Text */
+        .error-message {
+            color: var(--strength-weak);
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+            text-align: center;
+            display: none;
+            background: rgba(239, 68, 68, 0.1);
+            padding: 0.5rem;
+            border-radius: 8px;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        /* Tablet & Desktop specific tweaks */
+        @media (min-width: 768px) {
+            .login-card {
+                padding: 3rem 2.8rem;
+            }
+
+            .card-header h1 {
+                font-size: 2.1rem;
+            }
+
+            .header {
+                padding: 2rem 3.5rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Notification Overlay -->
+    <div id="notification-overlay" class="notification-overlay">
+        <div class="notification-card">
+            <span class="notification-icon">🎉</span>
+            <h2 id="noti-title">Login Successful</h2>
+            <p id="noti-msg">Redirecting to your dashboard...</p>
+        </div>
+    </div>
+
+    <header class="header">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🌸</span>
+            <span class="logo-text">Shree Shyam BaBa</span>
+        </a>
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark Mode">
+            <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg id="moon-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+        </button>
+    </header>
+
+    <main class="login-container">
+        <div class="login-card" id="form-card">
+            <div class="card-header">
+                <h1 id="title-text">Welcome Back</h1>
+                <p id="subtitle-text">Nourishing your day with nature's finest.</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="input-group collapsed" id="fullname-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" placeholder="Username" autocomplete="name">
+                </div>
+                <div class="input-group collapsed" id="phone-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Number" pattern="[\+]?[0-9\s]{10,14}">
+                </div>
+                <div class="input-group collapsed" id="profile-img-group">
+                    <label for="profile-img">Profile Image</label>
+                    <input type="file" id="profile-img" accept="image/*" style="padding: 0.7rem 1rem;">
+                </div>
+                <div class="input-group">
+                    <label for="username">Email or Username</label>
+                    <input type="text" id="username" placeholder="hello@example.com" autocomplete="email" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" autocomplete="current-password"
+                        required>
+                    <div id="strength-meter" class="strength-meter-container">
+                        <div id="strength-bar" class="strength-meter-bar"></div>
+                    </div>
+                    <span id="strength-text" class="strength-text"></span>
+                </div>
+                <div class="input-group collapsed" id="confirm-password-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" placeholder="••••••••">
+                </div>
+                <div class="form-actions" id="actions-group">
+                    <label class="remember-me">
+                        <input type="checkbox"> <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-link">Forgot?</a>
+                </div>
+                <button type="submit" class="btn-login" id="submit-btn" style="margin-top: 1rem;">Login</button>
+                <div id="form-error" class="error-message"></div>
+            </form>
+            <div class="card-footer">
+                <p id="footer-text">New here? <a id="toggle-trigger">Sign Up</a></p>
+                <p style="margin-top: 1rem;"><a href="index.html"
+                        style="text-decoration: none; opacity: 0.5; color: inherit;">← Back to Shop</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let isRegister = false;
+        let passwordStrength = 0; // 0-4
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggle = document.getElementById('theme-toggle');
+            const sunIcon = document.getElementById('sun-icon');
+            const moonIcon = document.getElementById('moon-icon');
+            const loginForm = document.getElementById('login-form');
+            const submitBtn = document.getElementById('submit-btn');
+            const toggleTrigger = document.getElementById('toggle-trigger');
+            const notiOverlay = document.getElementById('notification-overlay');
+            const notiTitle = document.getElementById('noti-title');
+            const notiMsg = document.getElementById('noti-msg');
+            const forgotLink = document.querySelector('.forgot-link');
+
+            const passwordInput = document.getElementById('password');
+            const strengthMeter = document.getElementById('strength-meter');
+            const strengthBar = document.getElementById('strength-bar');
+            const strengthText = document.getElementById('strength-text');
+            const formError = document.getElementById('form-error');
+
+            // Theme Management
+            const savedTheme = localStorage.getItem('natura-theme') || 'light';
+            setTheme(savedTheme);
+
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = (currentTheme === 'dark') ? 'light' : 'dark';
+                setTheme(newTheme);
+            });
+
+            function setTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('natura-theme', theme);
+                if (theme === 'dark') {
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                } else {
+                    sunIcon.classList.remove('hidden');
+                    moonIcon.classList.add('hidden');
+                }
+            }
+
+            // Mode Toggle Handler (Event Listener Pattern)
+            toggleTrigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                isRegister = !isRegister;
+                toggleMode(isRegister);
+            });
+
+            function toggleMode(register) {
+                const title = document.getElementById('title-text');
+                const subtitle = document.getElementById('subtitle-text');
+                const fullNameGroup = document.getElementById('fullname-group');
+                const phoneGroup = document.getElementById('phone-group');
+                const profileImgGroup = document.getElementById('profile-img-group');
+                const confirmPassGroup = document.getElementById('confirm-password-group');
+                const actionsGroup = document.getElementById('actions-group');
+                const fullNameInput = document.getElementById('fullname');
+                const phoneInput = document.getElementById('phone');
+                const confirmPassInput = document.getElementById('confirm-password');
+
+                if (register) {
+                    title.textContent = "Join Natura";
+                    subtitle.textContent = "Start your journey with premium nutrition.";
+                    fullNameGroup.classList.remove('collapsed');
+                    phoneGroup.classList.remove('collapsed');
+                    profileImgGroup.classList.remove('collapsed');
+                    confirmPassGroup.classList.remove('collapsed');
+                    actionsGroup.classList.add('collapsed');
+                    submitBtn.textContent = "Sign Up";
+                    toggleTrigger.textContent = "Login";
+                    document.querySelector('.card-footer p').firstChild.textContent = "Already have an account? ";
+                    fullNameInput.setAttribute('required', 'required');
+                    phoneInput.setAttribute('required', 'required');
+                    confirmPassInput.setAttribute('required', 'required');
+                    strengthMeter.classList.add('active');
+                    strengthText.classList.add('active');
+                } else {
+                    title.textContent = "Welcome Back";
+                    subtitle.textContent = "Nourishing your day with nature's finest.";
+                    fullNameGroup.classList.add('collapsed');
+                    phoneGroup.classList.add('collapsed');
+                    profileImgGroup.classList.add('collapsed');
+                    confirmPassGroup.classList.add('collapsed');
+                    actionsGroup.classList.remove('collapsed');
+                    submitBtn.textContent = "Login";
+                    toggleTrigger.textContent = "Sign Up";
+                    document.querySelector('.card-footer p').firstChild.textContent = "New here? ";
+                    fullNameInput.removeAttribute('required');
+                    phoneInput.removeAttribute('required');
+                    confirmPassInput.removeAttribute('required');
+                    strengthMeter.classList.remove('active');
+                    strengthText.classList.remove('active');
+                }
+                formError.classList.remove('active');
+                if (register) calculateStrength(passwordInput.value);
+            }
+
+            // Password Strength Calculation
+            function calculateStrength(val) {
+                passwordStrength = 0;
+                if (!val) {
+                    updateStrengthUI();
+                    return;
+                }
+
+                if (val.length >= 8) passwordStrength++;
+                if (/[A-Z]/.test(val)) passwordStrength++;
+                if (/[0-9]/.test(val)) passwordStrength++;
+                if (/[@$!%*?&]/.test(val)) passwordStrength++;
+
+                updateStrengthUI();
+            }
+
+            passwordInput.addEventListener('input', (e) => {
+                if (!isRegister) return;
+                calculateStrength(e.target.value);
+            });
+
+            function updateStrengthUI() {
+                const colors = ['transparent', '#ef4444', '#f59e0b', '#10b981', '#059669'];
+                const texts = ['', 'Too Weak', 'Weak', 'Strong', 'Very Strong'];
+                const widths = ['0', '25%', '50%', '75%', '100%'];
+
+                strengthBar.style.width = widths[passwordStrength];
+                strengthBar.style.backgroundColor = colors[passwordStrength];
+                strengthText.textContent = texts[passwordStrength];
+                strengthText.style.color = passwordStrength > 0 ? colors[passwordStrength] : 'inherit';
+            }
+
+            // Forgot Password Handling
+            if (forgotLink) {
+                forgotLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const usernameInput = document.getElementById('username');
+                    const username = usernameInput.value.trim();
+
+                    if (!username) {
+                        formError.textContent = "Please enter your email or username first to reset your password.";
+                        formError.classList.add('active');
+                    } else {
+                        formError.classList.remove('active');
+                        forgotLink.textContent = "Sending...";
+
+                        // Send Email using EmailJS
+                        emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
+                            to_email: username,
+                            reset_link: "https://shreeshyambaba.example.com/reset?user=" + encodeURIComponent(username)
+                        })
+                            .then(() => {
+                                forgotLink.textContent = "Forgot?";
+                                notiTitle.textContent = 'Email Sent Successfully';
+                                notiMsg.textContent = `Reset instructions have been sent to ${username} via Gmail.`;
+                                notiOverlay.classList.add('active');
+                                setTimeout(() => notiOverlay.classList.remove('active'), 3000);
+                            })
+                            .catch((err) => {
+                                // Fallback if keys are missing or invalid
+                                console.log("EmailJS keys missing or error: ", err);
+                                forgotLink.textContent = "Forgot?";
+                                notiTitle.textContent = 'Demo Reset Link Sent';
+                                notiMsg.textContent = `(Demo) Password reset instructions for ${username}. Please configure EmailJS keys.`;
+                                notiOverlay.classList.add('active');
+                                setTimeout(() => notiOverlay.classList.remove('active'), 4000);
+                            });
+                    }
+                });
+            }
+
+            // Form Handling
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                formError.classList.remove('active');
+
+                const usernameInput = document.getElementById('username');
+                const valPassword = passwordInput.value;
+                const confirmPassInput = document.getElementById('confirm-password');
+
+                const username = usernameInput.value;
+
+                if (isRegister) {
+                    // Password Strength Check
+                    if (passwordStrength < 3) {
+                        formError.textContent = "Please use a stronger password (must include Uppercase, Number, and Special character).";
+                        formError.classList.add('active');
+                        return;
+                    }
+
+                    // Match Check
+                    const confirmPassword = confirmPassInput.value;
+                    if (valPassword !== confirmPassword) {
+                        formError.textContent = "Passwords do not match!";
+                        formError.classList.add('active');
+                        return;
+                    }
+                }
+
+                // UI Loading State
+                submitBtn.disabled = true;
+                const originalBtnText = submitBtn.textContent;
+                submitBtn.textContent = 'Processing...';
+                submitBtn.style.opacity = '0.7';
+
+                const endpoint = isRegister ? '/api/register' : '/api/login';
+                // Smart URL Detection: If opened via file://, use absolute URL. If on server, use relative.
+                const apiUrl = (window.location.protocol === 'file:')
+                    ? `http://127.0.0.1:5000${endpoint}`
+                    : endpoint;
+
+                try {
+                    let requestData = {
+                        username: username,
+                        password: valPassword
+                    };
+
+                    if (isRegister) {
+                        const fullName = document.getElementById('fullname').value;
+                        const phone = document.getElementById('phone').value;
+                        const fileInput = document.getElementById('profile-img');
+                        let imgDataUrl = 'assets/default-avatar.png';
+
+                        if (fileInput.files && fileInput.files[0]) {
+                            imgDataUrl = await new Promise((resolve) => {
+                                const reader = new FileReader();
+                                reader.onload = (e) => resolve(e.target.result);
+                                reader.readAsDataURL(fileInput.files[0]);
+                            });
+                        }
+
+                        requestData.fullName = fullName;
+                        requestData.phone = phone;
+                        requestData.profileImg = imgDataUrl;
+                    }
+
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        credentials: 'include',
+                        body: JSON.stringify(requestData)
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok && result.success) {
+                        // Success Handling
+                        const userData = result.user || requestData;
+                        localStorage.setItem('natura_user', JSON.stringify(userData));
+                        localStorage.setItem('natura_userLoggedIn', 'true');
+
+                        // Update Notification Content
+                        notiTitle.textContent = isRegister ? 'Account Created!' : 'Login Successful';
+                        notiMsg.textContent = isRegister ? `Welcome to the family, ${userData.fullName}!` : `Welcome back, ${userData.fullName}!`;
+
+                        // Show Notification
+                        notiOverlay.classList.add('active');
+
+                        // Perform Redirection
+                        setTimeout(() => {
+                            window.location.href = 'index.html';
+                        }, 2000);
+                    } else {
+                        // Error Handling
+                        formError.textContent = result.message || 'An error occurred. Please try again.';
+                        formError.classList.add('active');
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalBtnText;
+                        submitBtn.style.opacity = '1';
+                    }
+                } catch (error) {
+                    console.error('API Error:', error);
+                    formError.textContent = 'Cannot connect to the server. Please make sure the backend is running.';
+                    formError.classList.add('active');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalBtnText;
+                    submitBtn.style.opacity = '1';
+                }
+            });
+
+            // Mobile keyboard optimizations
+            document.querySelectorAll('input').forEach(input => {
+                input.addEventListener('focus', () => {
+                    if (window.innerWidth < 768) {
+                        setTimeout(() => input.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

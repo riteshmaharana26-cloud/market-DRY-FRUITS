@@ -1,0 +1,22 @@
+{
+  "name": "Shree Shyam BaBa | Premium Dry Fruits",
+  "short_name": "Shree Shyam",
+  "description": "Premium quality dry fruits, nuts, and seeds delivered to your doorstep.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FFFBEB",
+  "theme_color": "#064E3B",
+  "icons": [
+    {
+      "src": "assets/hero-nuts.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/hero-nuts.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

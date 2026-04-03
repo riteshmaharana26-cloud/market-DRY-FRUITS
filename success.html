@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful | Shree Shyam BaBa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .success-wrapper {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 4rem 3rem;
+            border-radius: 40px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.05);
+            max-width: 500px;
+            width: 90%;
+            animation: slideUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .checkmark-container {
+            width: 100px;
+            height: 100px;
+            background: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            color: white;
+            font-size: 3rem;
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.2);
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .success-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            color: #064E3B;
+            margin-bottom: 1rem;
+        }
+
+        .success-msg {
+            color: #64748b;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+        }
+
+        .order-details {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
+
+        .detail-label { color: #94a3b8; }
+        .detail-value { font-weight: 600; color: #1e293b; }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #10b981;
+            border-radius: 50%;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="success-wrapper">
+        <div class="checkmark-container">
+            <span>✓</span>
+        </div>
+        <h1 class="success-title">Payment Successful!</h1>
+        <p class="success-msg">Your premium dry fruits are being packed with care. Get ready for a delicious health boost!</p>
+        
+        <div class="order-details">
+            <div class="detail-row">
+                <span class="detail-label">Order ID:</span>
+                <span id="order-id-val" class="detail-value">----</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Amount Paid:</span>
+                <span id="order-total-val" class="detail-value">₹0.00</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Status:</span>
+                <span class="detail-value" style="color: #10b981;">Confirmed</span>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a href="index.html" class="btn-primary">Continue Shopping</a>
+            <button onclick="trackOrder()" class="btn-secondary">Track My Order</button>
+        </div>
+    </div>
+
+    <script>
+        // Get URL params
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('orderId');
+        const total = urlParams.get('total');
+
+        if (orderId) document.getElementById('order-id-val').textContent = `#${orderId}`;
+        if (total) document.getElementById('order-total-val').textContent = `₹${parseFloat(total).toFixed(2)}`;
+
+        function trackOrder() {
+            // Re-open home with tracking modal active
+            window.location.href = 'index.html#track';
+        }
+
+        // Simple confetti effect
+        for(let i=0; i<30; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = Math.random() * -100 + 'vh';
+            confetti.style.backgroundColor = ['#10b981', '#064E3B', '#D97706', '#3b82f6'][Math.floor(Math.random() * 4)];
+            confetti.style.opacity = Math.random();
+            document.body.appendChild(confetti);
+            
+            const duration = Math.random() * 3 + 2;
+            confetti.animate([
+                { transform: `translateY(0) rotate(0)` },
+                { transform: `translateY(110vh) rotate(720deg)` }
+            ], {
+                duration: duration * 1000,
+                iterations: Infinity,
+                delay: Math.random() * 2000
+            });
+        }
+    </script>
+</body>
+</html>
